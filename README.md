@@ -2,7 +2,45 @@
 
 **Version `0.8.7`**
 
-A native **Nextcloud Deck Kanban** panel applet (`deck-kanban@mint`) for **Linux Mint >= 22.3 (Cinnamon)** paired with an interactive React/Vite web workbench for live previewing, inspecting the generated Python/GTK3/Cinnamon source tree, and exporting an installable `.tar.gz` package (`mint-deck-kanban-applet-v0.8.7.tar.gz`).
+A native **Nextcloud Deck Kanban** panel applet (`deck-kanban@mint`) for **Linux Mint >= 22.3 (Cinnamon)** paired with an interactive React/Vite web workbench for previewing, inspecting, and packaging the applet.
+
+The complete, ready-to-install Linux Mint applet is included directly in the [`applet/`](./applet) directory and is also packaged automatically as `mint-deck-kanban-applet-v0.8.7.tar.gz` via GitHub Actions Releases.
+
+---
+
+## Install the Finished Applet from GitHub (Linux Mint >= 22.3)
+
+### Option 1: Direct Installation via `git clone` (No Node.js required)
+```bash
+git clone https://github.com/<owner>/<repo>.git
+cd <repo>/applet
+chmod +x install.sh
+./install.sh
+```
+
+### Option 2: Download Release Archive from GitHub Releases
+1. Open the repository's **Releases** page on GitHub and download `mint-deck-kanban-applet-v0.8.7.tar.gz` (and optionally `SHA256SUMS.txt`).
+2. Extract and run the installer:
+   ```bash
+   sha256sum -c SHA256SUMS.txt   # optional checksum check
+   tar -xzf mint-deck-kanban-applet-v0.8.7.tar.gz
+   cd mint-deck-kanban-applet-v0.8.7
+   chmod +x install.sh
+   ./install.sh
+   ```
+
+### Enable the Applet in Cinnamon
+1. Right-click the Cinnamon panel -> **Applets** -> add **Nextcloud Deck Kanban (`deck-kanban@mint`)**.
+2. Configure your Nextcloud account under **System Settings -> Online Accounts** (GNOME Online Accounts).
+
+### Linux Mint Runtime Dependencies
+The included `applet/install.sh` automatically checks and installs required APT packages:
+- Python 3 (`python3-gi`)
+- `gir1.2-gtk-3.0` (GTK 3)
+- `gir1.2-goa-1.0` + `gnome-online-accounts` (GNOME Online Accounts)
+- `gir1.2-soup-3.0` (Libsoup 3.0)
+- `gettext` (DE/EN translation compiler)
+- `gir1.2-webkit2-4.1` (optional — enables the live Rendered WebView description editor; falls back cleanly to standard GTK3 editing if unavailable)
 
 ---
 
@@ -12,7 +50,7 @@ A native **Nextcloud Deck Kanban** panel applet (`deck-kanban@mint`) for **Linux
 - **GNOME Online Accounts (`Goa 1.0`)**: Discovers configured Nextcloud accounts and retrieves credentials securely from the system keyring without storing plaintext passwords.
 - **Async Sync & Offline Cache**: Uses `GLib`/`GIO` + `Libsoup 3.0` with `If-Modified-Since` caching and local **SQLite WAL** persistence.
 - **Mint-Y Live Theme & Bilingual UI**: Dynamically adapts to Mint-Y Light/Dark window-frame and accent colors, with full German and English `gettext` translations.
-- **Modular Plugin Engine**: Includes built-in plugins for WIP limits, Markdown preview, and due-date notifications, plus a documented plugin API (`docs/PLUGIN_API.md` in the exported bundle).
+- **Modular Plugin Engine**: Includes built-in plugins for WIP limits, Markdown preview, and due-date notifications, plus a documented plugin API ([`applet/docs/PLUGIN_API.md`](./applet/docs/PLUGIN_API.md)).
 
 ### Kanban Workspace
 - **Collapsible Board Sidebar**: Full board-colored buttons matching Nextcloud Deck colors, board color picker on creation/editing, and drag-and-drop board ordering.
@@ -28,77 +66,56 @@ A native **Nextcloud Deck Kanban** panel applet (`deck-kanban@mint`) for **Linux
 
 ```text
 .
-├── index.html                        # Web workbench entry point
-├── package.json                      # Frontend scripts & dependencies
-├── vite.config.ts                    # Vite + Tailwind CSS v4 configuration
-├── tsconfig.json                     # TypeScript configuration
-└── src/
-    ├── App.tsx                       # Main workbench state & routing
-    ├── version.ts                    # Semantic version & release changelog
-    ├── components/
-    │   ├── BoardWorkspace.tsx        # Interactive Kanban preview
-    │   ├── BoardModal.tsx            # Board create/edit & color picker modal
-    │   ├── CardModal.tsx             # Card editor with tags & due date picker
-    │   ├── NextcloudDescriptionEditor.tsx  # Dual-mode Rendered / Markdown editor
-    │   ├── PluginManagerView.tsx     # Plugin configuration UI
-    │   ├── SourceExplorerView.tsx    # Applet source browser & .tar.gz exporter
-    │   ├── DocsView.tsx              # Architecture & installation docs view
-    │   └── TopBar.tsx                # Workbench navigation & language/theme toggles
-    ├── data/
-    │   ├── initialBoard.ts           # Sample Nextcloud Deck boards, stacks & cards
-    │   └── appletSources/            # Source templates for the Linux Mint applet bundle
-    │       ├── coreFiles.ts          # Python core: Goa, Libsoup 3, SQLite WAL, SyncEngine
-    │       ├── uiAndPluginFiles.ts   # GTK3/GTK4 UI, board view, card dialog & plugins
-    │       ├── cinnamonAndDocsFiles.ts  # Cinnamon applet.js, metadata, .po catalogs, install.sh
-    │       └── index.ts              # Aggregated 28-file applet bundle manifest
-    ├── i18n/                         # Bilingual DE/EN workbench translations
-    ├── types/                        # Shared TypeScript interfaces
-    └── utils/                        # POSIX USTAR .tar.gz generator & Markdown helpers
+├── .github/workflows/
+│   └── release-applet.yml            # CI validation + automated GitHub Release .tar.gz builder
+├── applet/                           # Ready-to-install Linux Mint Cinnamon/GTK3/Python applet
+│   ├── install.sh                    # Automated Linux Mint >= 22.3 installer
+│   ├── pyproject.toml                # Python package metadata
+│   ├── cinnamon-applet/              # Cinnamon panel applet (deck-kanban@mint)
+│   ├── deck_kanban/                  # Python core (Goa, Libsoup 3, SQLite WAL, GTK3/GTK4 UI, plugins)
+│   ├── locale/                       # DE & EN GNU gettext translation catalogs
+│   └── docs/PLUGIN_API.md            # Plugin architecture documentation
+├── scripts/
+│   └── build-applet.ts               # Syncs ./applet/ and builds release .tar.gz + SHA256SUMS.txt
+├── src/                              # Interactive React/Vite Web Workbench & source templates
+│   ├── App.tsx
+│   ├── version.ts
+│   ├── components/
+│   ├── data/appletSources/
+│   ├── i18n/
+│   ├── types/
+│   └── utils/
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
 ---
 
-## Getting Started (Web Workbench)
+## Development & Publishing Releases
 
-### Prerequisites
-- **Node.js** 20+ and **npm** (or **bun**)
+### Web Workbench & Applet Packaging Scripts
+Requires **Node.js 20+** and **npm**:
 
-### Local Development
 ```bash
 npm install
-npm run dev
-```
-The workbench runs on `http://localhost:3000`.
-
-### Build & Type Check
-```bash
-npm run lint     # TypeScript check (tsc --noEmit)
-npm run build    # Production bundle in dist/
-npm run preview  # Preview the production build
+npm run dev              # Start web workbench on http://localhost:3000
+npm run lint             # TypeScript check (tsc --noEmit)
+npm run build            # Build web workbench into dist/
+npm run sync:applet      # Regenerate ./applet/ from src/data/appletSources
+npm run verify:applet    # Verify ./applet/ matches src/data/appletSources
+npm run package:applet   # Build dist-applet/mint-deck-kanban-applet-v0.8.7.tar.gz + SHA256SUMS.txt
 ```
 
----
-
-## Installing the Cinnamon Applet on Linux Mint >= 22.3
-
-1. Open the web workbench and navigate to **Source & Export** to download `mint-deck-kanban-applet-v0.8.7.tar.gz`.
-2. Extract and run the installer on Linux Mint:
-   ```bash
-   tar -xzf mint-deck-kanban-applet-v0.8.7.tar.gz
-   cd mint-deck-kanban-applet-v0.8.7
-   chmod +x install.sh
-   ./install.sh
-   ```
-3. Right-click the Cinnamon panel -> **Applets** -> add **Nextcloud Deck Kanban (`deck-kanban@mint`)**.
-4. Configure your Nextcloud account under **System Settings -> Online Accounts** (GNOME Online Accounts).
-
-### Linux Mint Runtime Dependencies
-The included `install.sh` checks and configures the required system packages:
-- Python 3
-- `gir1.2-gtk-3.0` (GTK 3)
-- `gir1.2-goa-1.0` (GNOME Online Accounts)
-- `gir1.2-soup-3.0` (Libsoup 3.0)
-- `gir1.2-webkit2-4.1` (optional — enables the live Rendered WebView description editor; falls back cleanly to standard GTK3 editing if unavailable)
+### Publishing a GitHub Release
+The workflow in `.github/workflows/release-applet.yml` validates Python syntax, `install.sh`, TypeScript, and builds the `.tar.gz` archive on every push. To publish an official GitHub Release with downloadable `.tar.gz` and `SHA256SUMS.txt` assets:
+- Push a version tag matching `v*`:
+  ```bash
+  git tag v0.8.7
+  git push origin v0.8.7
+  ```
+- **Or** trigger **Actions -> Build & Release Linux Mint Applet -> Run workflow** directly on GitHub with `publish_release` enabled.
 
 ---
 

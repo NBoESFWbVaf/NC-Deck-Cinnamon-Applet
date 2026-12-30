@@ -7,8 +7,11 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "clean": "rm -rf dist dist-applet server.js",
+    "lint": "tsc --noEmit",
+    "sync:applet": "tsx scripts/build-applet.ts",
+    "verify:applet": "tsx scripts/build-applet.ts --check",
+    "package:applet": "tsx scripts/build-applet.ts --package"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

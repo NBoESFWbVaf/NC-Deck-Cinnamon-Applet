@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mint-deck-kanban"
+version = "0.8.7"
+description = "GTK3/Python Nextcloud Deck Kanban applet for Linux Mint >= 22.3"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+deck-kanban = "deck_kanban.main:main"
+
+[tool.setuptools.packages.find]
+include = ["deck_kanban*"]

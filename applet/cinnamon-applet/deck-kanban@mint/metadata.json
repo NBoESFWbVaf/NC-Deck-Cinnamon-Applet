@@ -1,0 +1,9 @@
+{
+  "uuid": "deck-kanban@mint",
+  "name": "Nextcloud Deck Kanban",
+  "description": "Lightweight GTK3/Python Kanban board synchronized with Nextcloud Deck via GNOME Online Accounts.",
+  "version": "0.8.7",
+  "cinnamon-version": ["6.2", "6.4", "6.6"],
+  "max-instances": 1,
+  "icon": "view-grid-symbolic"
+}

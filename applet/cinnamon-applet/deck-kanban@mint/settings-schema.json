@@ -1,0 +1,30 @@
+{
+  "language": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Interface language",
+    "options": {
+      "System default": "auto",
+      "Deutsch": "de",
+      "English": "en"
+    }
+  },
+  "toolkit": {
+    "type": "combobox",
+    "default": "gtk3",
+    "description": "GTK toolkit version",
+    "options": {
+      "GTK3 (Recommended for Mint-Y)": "gtk3",
+      "GTK4 (Experimental adapter)": "gtk4"
+    }
+  },
+  "syncInterval": {
+    "type": "spinbutton",
+    "default": 120,
+    "min": 30,
+    "max": 900,
+    "step": 30,
+    "units": "seconds",
+    "description": "Background synchronization interval"
+  }
+}

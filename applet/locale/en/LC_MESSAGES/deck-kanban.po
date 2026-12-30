@@ -1,0 +1,282 @@
+# English translation for Deck Kanban.
+# Copyright (C) 2026 Deck Kanban Contributors
+msgid ""
+msgstr ""
+"Project-Id-Version: deck-kanban 0.8.7\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Filter cards..."
+msgstr "Filter cards..."
+
+msgid "Sync with Nextcloud Deck"
+msgstr "Sync with Nextcloud Deck"
+
+msgid "New Card"
+msgstr "New Card"
+
+msgid "Connected via GNOME Online Accounts"
+msgstr "Connected via GNOME Online Accounts"
+
+msgid "Synchronizing..."
+msgstr "Synchronizing..."
+
+msgid "Offline Cache (SQLite WAL)"
+msgstr "Offline Cache (SQLite WAL)"
+
+msgid "No Nextcloud account in Online Accounts"
+msgstr "No Nextcloud account in Online Accounts"
+
+msgid "Create Deck Card"
+msgstr "Create Deck Card"
+
+msgid "Edit Deck Card"
+msgstr "Edit Deck Card"
+
+msgid "Card title"
+msgstr "Card title"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "New Board"
+msgstr "New Board"
+
+msgid "Board title"
+msgstr "Board title"
+
+msgid "Delete Stack"
+msgstr "Delete Stack"
+
+msgid "Edit Board"
+msgstr "Edit Board"
+
+msgid "Delete Board"
+msgstr "Delete Board"
+
+msgid "Archived"
+msgstr "Archived"
+
+msgid "Undo"
+msgstr "Undo"
+
+msgid "Board deleted"
+msgstr "Board deleted"
+
+msgid "Add Stack"
+msgstr "Add Stack"
+
+msgid "Stack title"
+msgstr "Stack title"
+
+msgid "Rename Stack"
+msgstr "Rename Stack"
+
+msgid "Move Stack Left"
+msgstr "Move Stack Left"
+
+msgid "Move Stack Right"
+msgstr "Move Stack Right"
+
+msgid "Move Left"
+msgstr "Move Left"
+
+msgid "Move Right"
+msgstr "Move Right"
+
+msgid "My Boards"
+msgstr "My Boards"
+
+msgid "Toggle Boards Sidebar"
+msgstr "Toggle Boards Sidebar"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Rendered (WebView)"
+msgstr "Rendered (WebView)"
+
+msgid "Markdown Code"
+msgstr "Markdown Code"
+
+msgid "Strictly Nextcloud Deck Markdown syntax (no raw HTML)"
+msgstr "Strictly Nextcloud Deck Markdown syntax (no raw HTML)"
+
+msgid "Link label"
+msgstr "Link label"
+
+msgid "Insert Link"
+msgstr "Insert Link"
+
+msgid "Install gir1.2-webkit2-4.1 for live WebView editing (showing Pango preview)."
+msgstr "Install gir1.2-webkit2-4.1 for live WebView editing (showing Pango preview)."
+
+msgid "Move to Board"
+msgstr "Move to Board"
+
+msgid "Target Board"
+msgstr "Target Board"
+
+msgid "Target Stack"
+msgstr "Target Stack"
+
+msgid "Move"
+msgstr "Move"
+
+msgid "Loading stacks..."
+msgstr "Loading stacks..."
+
+msgid "Target board has no stacks"
+msgstr "Target board has no stacks"
+
+msgid "Drag to reorder stack"
+msgstr "Drag to reorder stack"
+
+msgid "Edit Stack"
+msgstr "Edit Stack"
+
+msgid "WIP Limit (0 = unlimited)"
+msgstr "WIP Limit (0 = unlimited)"
+
+msgid "Drag to reorder boards"
+msgstr "Drag to reorder boards"
+
+msgid "No description"
+msgstr "No description"
+
+msgid "Click to expand, double-click to edit"
+msgstr "Click to expand, double-click to edit"
+
+msgid "Click to expand, double-click to edit, right-click for menu"
+msgstr "Click to expand, double-click to edit, right-click for menu"
+
+msgid "Move to Column"
+msgstr "Move to Column"
+
+msgid "Choose Board & Column..."
+msgstr "Choose Board & Column..."
+
+msgid "Start Date"
+msgstr "Start Date"
+
+msgid "Due Date"
+msgstr "Due Date"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Due"
+msgstr "Due"
+
+msgid "Pick Date"
+msgstr "Pick Date"
+
+msgid "Segment Overlay (Ctrl+Alt+Shift+N)"
+msgstr "Segment Overlay (Ctrl+Alt+Shift+N)"
+
+msgid "segments"
+msgstr "segments"
+
+msgid "Pick date & time..."
+msgstr "Pick date & time..."
+
+msgid "Today"
+msgstr "Today"
+
+msgid "Tomorrow"
+msgstr "Tomorrow"
+
+msgid "+1 Week"
+msgstr "+1 Week"
+
+msgid "Time"
+msgstr "Time"
+
+msgid "Clear"
+msgstr "Clear"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Search cards across all boards..."
+msgstr "Search cards across all boards..."
+
+msgid "No matching cards found"
+msgstr "No matching cards found"
+
+msgid "%d suggestion"
+msgstr "%d suggestion"
+
+msgid "%d suggestions"
+msgstr "%d suggestions"
+
+msgid "To Clarify"
+msgstr "To Clarify"
+
+msgid "Drop cards needing clarification here"
+msgstr "Drop cards needing clarification here"
+
+msgid "Move to 'To Clarify'"
+msgstr "Move to 'To Clarify'"
+
+msgid "Move back to active WIP"
+msgstr "Move back to active WIP"
+
+msgid "Collapse Boards Sidebar"
+msgstr "Collapse Boards Sidebar"
+
+msgid "Expand Boards Sidebar"
+msgstr "Expand Boards Sidebar"
+
+msgid "Board Color"
+msgstr "Board Color (Button Background)"
+
+msgid "Custom Color"
+msgstr "Custom Color"
+
+msgid "Column Actions"
+msgstr "Column Actions"
+
+msgid "Column Group"
+msgstr "Column Group"
+
+msgid "Collapse Column Group"
+msgstr "Collapse Column Group"
+
+msgid "Expand Column Group"
+msgstr "Expand Column Group"
+
+msgid "Park in Column Group"
+msgstr "Park in Column Group"
+
+msgid "Restore to Board"
+msgstr "Restore to Board"
+
+msgid "Drag a column here to park it"
+msgstr "Drag a column here to park it"
+
+msgid "Drag a parked column here to restore it"
+msgstr "Drag a parked column here to restore it"
+
+msgid "Tags (Nextcloud Deck)"
+msgstr "Tags (Nextcloud Deck)"
+
+msgid "Create custom tag..."
+msgstr "Create custom tag..."
+
+msgid "Add Tag"
+msgstr "Add Tag"
+
+msgid "Tag Color"
+msgstr "Tag Color"
+
+msgid "No tags defined on this board yet"
+msgstr "No tags defined on this board yet"

@@ -1,0 +1,114 @@
+name: Build & Release Linux Mint Applet
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish or update GitHub Release for current applet version'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Verify materialized ./applet/ directory is in sync
+        run: npm run verify:applet
+
+      - name: Validate Python applet syntax and installer script
+        run: |
+          python3 -c "
+          import ast, pathlib
+          files = sorted(pathlib.Path('applet').rglob('*.py'))
+          for p in files:
+              ast.parse(p.read_text(encoding='utf-8'), filename=str(p))
+          print(f'Validated {len(files)} Python files cleanly.')
+          "
+          bash -n applet/install.sh
+
+      - name: Type-check and build web workbench
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Package Linux Mint applet archive (.tar.gz + SHA256SUMS.txt)
+        id: package
+        run: |
+          npm run package:applet
+          VERSION=$(node -e "const fs = require('fs'); const m = fs.readFileSync('src/version.ts', 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/); console.log(m[1]);")
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "archive=dist-applet/mint-deck-kanban-applet-v${VERSION}.tar.gz" >> "$GITHUB_OUTPUT"
+          tar -tzf "dist-applet/mint-deck-kanban-applet-v${VERSION}.tar.gz" | head -n 40
+
+      - name: Upload applet archive as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mint-deck-kanban-applet-v${{ steps.package.outputs.version }}
+          path: |
+            ${{ steps.package.outputs.archive }}
+            dist-applet/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || steps.package.outputs.tag }}
+          ARCHIVE_PATH: ${{ steps.package.outputs.archive }}
+          APP_VER: ${{ steps.package.outputs.version }}
+        run: |
+          cat > release-notes.md <<EOF
+          ## Nextcloud Deck Kanban Applet for Linux Mint >= 22.3 (${TAG_NAME})
+
+          ### Quick Installation on Linux Mint
+          \`\`\`bash
+          tar -xzf mint-deck-kanban-applet-v${APP_VER}.tar.gz
+          cd mint-deck-kanban-applet-v${APP_VER}
+          chmod +x install.sh
+          ./install.sh
+          \`\`\`
+
+          After installation, right-click the Cinnamon panel -> **Applets** -> add **Nextcloud Deck Kanban (\`deck-kanban@mint\`)**.
+
+          ### Checksum (\`SHA256SUMS.txt\`)
+          \`\`\`text
+          $(cat dist-applet/SHA256SUMS.txt)
+          \`\`\`
+          EOF
+
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" "${ARCHIVE_PATH}" dist-applet/SHA256SUMS.txt --clobber
+            gh release edit "${TAG_NAME}" --title "Deck Kanban Applet ${TAG_NAME}" --notes-file release-notes.md
+          else
+            gh release create "${TAG_NAME}" "${ARCHIVE_PATH}" dist-applet/SHA256SUMS.txt \
+              --title "Deck Kanban Applet ${TAG_NAME}" \
+              --notes-file release-notes.md
+          fi
