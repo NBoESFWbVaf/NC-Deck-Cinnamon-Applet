@@ -1,0 +1,6 @@
+{
+  "name": "Deck Kanban — Linux Mint Applet Studio",
+  "description": "GTK3/Python Nextcloud Deck Kanban applet for Linux Mint >= 22.3 with GNOME Online Accounts, GLib/GIO async sync, bilingual DE/EN UI, and modular plugin architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

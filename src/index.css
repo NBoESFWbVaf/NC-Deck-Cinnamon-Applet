@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Mint-Y Light semantic surface tokens */
+    --mint-canvas: #F5F6F7;
+    --mint-surface: #FFFFFF;
+    --mint-surface-alt: #ECEEF0;
+    --mint-border: #D9DDE2;
+    --mint-accent: #35A854;
+    --mint-accent-hover: #2B8A44;
+  }
+
+  .dark {
+    /* Mint-Y Dark semantic surface tokens */
+    --mint-canvas: #1E1F22;
+    --mint-surface: #2B2D30;
+    --mint-surface-alt: #33363B;
+    --mint-border: #3E4249;
+    --mint-accent: #44B863;
+    --mint-accent-hover: #35A854;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Mint-Y inspired scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 128, 138, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 128, 138, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
